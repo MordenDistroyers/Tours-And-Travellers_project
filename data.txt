@@ -1,0 +1,74 @@
+
+## 🔹 Step 1: XAMPP install કર
+
+* બીજા laptop માં [XAMPP](https://www.apachefriends.org/download.html) install કર
+* Apache + MySQL service start કર
+
+---
+
+## 🔹 Step 2: Project copy કર
+
+* આ તારો project folder `tours-and-travellers_project` (users, templates, backend, static, script બધું) copy કરીને મૂકી દે:
+
+```
+C:\xampp\htdocs\tours-and-travellers_project\
+```
+
+---
+
+## 🔹 Step 3: Database setup કર
+
+1. Browser માં ખોલ:
+
+   ```
+   http://localhost/phpmyadmin/
+   ```
+2. નવું database create કર:
+
+   ```
+   tours_db
+   ```
+3. પછી SQL query run કર (users table માટે):
+
+```sql
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+👉 હવે users table તૈયાર થઈ જશે.
+
+---
+
+## 🔹 Step 4: Python install કર
+
+* બીજા laptop માં પણ Python install કરવું પડશે (જ્યાંથી તું page generate કરાવતો છે).
+* Example: `D:\python.exe` (path check કરી લે).
+
+---
+
+## 🔹 Step 5: register.php માં Python path set કર
+
+`backend/register.php` માં આ line છે:
+
+```php
+$python = "D:\\python.exe";
+```
+
+👉 જો બીજા laptop માં Python બીજા drive/directory માં હોય તો path update કરવો પડશે.
+
+---
+
+## 🔹 Step 6: Test કર
+
+1. Browser માં ખોલ:
+
+   ```
+   http://localhost/tours-and-travellers_project/templates/register.html
+   ```
+2. નવો account create કર
+3. `users` folder માં file auto-generate થવું જોઈએ
